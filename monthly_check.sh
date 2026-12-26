@@ -1,6 +1,6 @@
 #!/bin/bash
 
-project_dir="$HOME/log_analyzer"
+project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 last="$project_dir/last_run.txt"
 analyzer="$project_dir/log_analyzer.sh"
 
