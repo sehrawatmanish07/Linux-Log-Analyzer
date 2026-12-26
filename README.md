@@ -80,7 +80,7 @@ The analyzer collects login records, processes the data, and generates a report.
 To run the monthly checker manually:
 
 ```bash
-./monthly_checker.sh
+./monthly_check.sh
 ```
 
 ## Learning Outcomes
