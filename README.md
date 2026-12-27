@@ -6,7 +6,7 @@ A Bash-based Linux project that collects, analyzes, and generates reports from s
 
 Linux Log Analyzer is a command-line tool developed using Bash scripting and `jq`. It analyzes Linux login records in JSON format and generates a readable report containing useful login statistics.
 
-The project also includes a monthly execution checker that can automatically run the analyzer when a terminal is opened on or after the 24th of each month.
+The project also includes a monthly execution check that can automatically run the analyzer when a terminal is opened on or after the 25th of each month.
 
 ## Features
 
@@ -34,7 +34,7 @@ The project also includes a monthly execution checker that can automatically run
 Linux-Log-Analyzer/
 ├── .gitignore
 ├── log_analyzer.sh
-└── monthly_checker.sh
+└── monthly_check.sh
 ```
 
 Generated reports and runtime data are stored locally and excluded from GitHub.
@@ -64,7 +64,7 @@ cd Linux-Log-Analyzer
 Give execution permission:
 
 ```bash
-chmod +x log_analyzer.sh monthly_checker.sh
+chmod +x log_analyzer.sh monthly_check.sh
 ```
 
 ## Usage
@@ -77,10 +77,15 @@ Run the main analyzer:
 
 The analyzer collects login records, processes the data, and generates a report.
 
-To run the monthly checker manually:
+To run the monthly check manually:
 
 ```bash
 ./monthly_check.sh
+```
+To run it Automatic:
+
+```bash
+bash "$HOME/Linux-Log-Analyzer/monthly_check.sh"
 ```
 
 ## Learning Outcomes
