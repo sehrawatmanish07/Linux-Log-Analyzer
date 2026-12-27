@@ -33,8 +33,10 @@ getting_records(){
 	Report_dir="$HOME/log_analyzer/reports"
 	log_file="$Report_dir/login_records.json"
 	mkdir -p "$Report_dir"
+	end_date=$(date +%Y-%m-25)
+	start_date=$(date -d "$end_date -1 month" +%F)
 
-	if ! sudo wtmpdb last -j > "$log_file"; then
+	if ! sudo wtmpdb last -j -s "$start_date" -t "$end_date" > "$log_file"; then
 		echo "Log collection failed."
 		return 1
 	fi
@@ -63,12 +65,12 @@ analysis(){
 		return 1
 	fi
 
-	if ! jq empty "$log_file" 2> /dev/null; then
+	if !  jq empty "$log_file" 2> /dev/null; then
 		echo "Invalid JSON data"
 		return 1
 	fi
 
-	total_login=$(jq '.entries | length' $log_file)
+	total_login=$(jq '.entries | length' "$log_file")
 
 
 	if [ "$total_login" -eq 0 ]; then
@@ -77,21 +79,21 @@ analysis(){
 	fi
 
 
-	uniq_username=$(jq '.entries[].user' $log_file | sort -u | wc -l)
+	uniq_username=$(jq '.entries[].user' "$log_file" | sort -u | wc -l)
 	
-	uniq_username_list=$(jq -r '.entries[].user' $log_file | sort | uniq -c)
+	uniq_username_list=$(jq -r '.entries[].user' "$log_file" | sort | uniq -c)
 	
 	most_frequent_username=$(echo "$uniq_username_list" | sort -nr | head -n 1)
 	
 	
-	uniq_hostname=$(jq '.entries[].hostname' $log_file | sort -u | wc -l)
+	uniq_hostname=$(jq '.entries[].hostname' "$log_file" | sort -u | wc -l)
 
-	if ! uniq_hostname_list=$(jq -r '.entries[].hostname' $log_file | sort | uniq -c); then 
-		echo"Hostname analysis failed."
+	if ! uniq_hostname_list=$(jq -r '.entries[].hostname' "$log_file" | sort | uniq -c); then 
+		echo "Hostname analysis failed."
 		return 1
 	fi
 	
-	missing_hostname=$(jq '[.entries[] | select(.hostname == "")] | length' $log_file) 
+	missing_hostname=$(jq '[.entries[] | select(.hostname == "")] | length' "$log_file") 
 
 	
 	missing_percentage=$(awk -v missing="$missing_hostname" -v total="$total_login" 'BEGIN { print  (missing / total)*100}')
@@ -112,7 +114,7 @@ generate_report(){
 		echo "            Linux Login Analysis "
 		echo "============================================"
 
-		echo "Report Date  : $report_date"
+		echo "Report Date  : $start_date to $end_date"
 		echo "Report time  : $report_time"
 		echo "============================================"
 
@@ -182,7 +184,7 @@ main(){
 	fi
 
 	if ! analysis; then
-		echo "[ERROR] Login records analyisis failed."
+		echo "[ERROR] Login records analysis failed."
 		exit 1
 	fi
 
