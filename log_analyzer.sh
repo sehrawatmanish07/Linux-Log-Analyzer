@@ -93,6 +93,8 @@ analysis(){
 		return 1
 	fi
 	
+	lightdm_count=$(jq '[.entries[] | select(.user == "lightdm")] | length' "$log_file")
+
 	missing_hostname=$(jq '[.entries[] | select(.hostname == "")] | length' "$log_file") 
 
 	
@@ -146,11 +148,14 @@ generate_report(){
 		echo "4. SYSTEM OBSERVATION"
 		echo "---------------------"
 		echo
-		echo "Ligthdb is a graphical display manager."
-	        echo "Its presence in login records is consistent" 
-		echo "with graphical login-session bookkeeping."
-	        echo "It should not automatically be classified as suspicious activity."
-
+		if [ "$lightdm_count" -gt 0 ]; then
+			echo "LightDM is a graphical display manager."
+	        	echo "Its presence in login records is consistent" 
+			echo "with graphical login-session bookkeeping."
+	        	echo "It should not automatically be classified as suspicious activity."
+		else
+			echo "No special observation"
+		fi
 		echo
 		echo "============================================"
 		echo "        END OF REPORT"
