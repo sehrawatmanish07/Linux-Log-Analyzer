@@ -114,7 +114,8 @@ generate_report(){
 		echo "            Linux Login Analysis "
 		echo "============================================"
 
-		echo "Report Date  : $start_date to $end_date"
+		echo "Report Period: $start_date to $end_date"
+		echo "Report Date  : $report_date"
 		echo "Report time  : $report_time"
 		echo "============================================"
 

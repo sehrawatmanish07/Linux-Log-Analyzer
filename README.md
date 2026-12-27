@@ -8,6 +8,8 @@ Linux Log Analyzer is a command-line tool developed using Bash scripting and `jq
 
 The project also includes a monthly execution check that can automatically run the analyzer when a terminal is opened on or after the 25th of each month.
 
+Each report covers the 25th of last month to the 25th of this month.
+
 ## Features
 
 - Collects Linux login records using `wtmpdb`.
@@ -82,7 +84,9 @@ To run the monthly check manually:
 ```bash
 ./monthly_check.sh
 ```
-To run it Automatic:
+### Automatic monthly check
+
+To run the check automatically, add this line to the bottom of '~/.bashrc'. Change the path if you cloned the repository somewhere else.
 
 ```bash
 bash "$HOME/Linux-Log-Analyzer/monthly_check.sh"
