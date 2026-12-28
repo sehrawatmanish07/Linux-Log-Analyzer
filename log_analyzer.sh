@@ -2,6 +2,10 @@
 
 set -o pipefail
 
+script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+source "$script_dir/disk_check.sh" || exit 1
+
 check_enviroment(){
 		
 	echo "Checking enviroment requirements....." 
@@ -156,6 +160,11 @@ generate_report(){
 		else
 			echo "No special observation"
 		fi
+		echo
+		echo "5. DISK USAGE"
+		echo "-------------"
+		echo
+			check_disk
 		echo
 		echo "============================================"
 		echo "        END OF REPORT"
