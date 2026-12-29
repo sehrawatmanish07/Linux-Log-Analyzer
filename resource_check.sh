@@ -16,4 +16,15 @@ check_disk(){
 	done
 }
 
+check_memory(){
+	local limit=80
+	local usage
+	usage=$(free -m | awk '/Mem:/ {printf "%.0f", (($2-$7)/$2)*100}')
+
+	if [ "$usage" -ge "$limit" ]; then 
+		echo "<WARNING>: Memory is ${usage}% used."
+	else 
+		echo "<ok>: Memory is ${usage}% used."
+	fi
+}
 

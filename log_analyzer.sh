@@ -4,7 +4,7 @@ set -o pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-source "$script_dir/disk_check.sh" || exit 1
+source "$script_dir/resource_check.sh" || exit 1
 
 check_enviroment(){
 		
@@ -165,6 +165,11 @@ generate_report(){
 		echo "-------------"
 		echo
 			check_disk
+		echo
+		echo "6. MEMORY USAGE"
+		echo "---------------"
+		echo
+			check_memory
 		echo
 		echo "============================================"
 		echo "        END OF REPORT"
