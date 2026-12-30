@@ -176,6 +176,10 @@ generate_report(){
 		echo
 			 check_service
 		echo
+		echo "8. SYSTEM LOAD"
+		echo
+			check_load
+		echo
 		echo "============================================"
 		echo "        END OF REPORT"
 		echo "============================================"

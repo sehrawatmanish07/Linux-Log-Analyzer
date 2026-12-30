@@ -60,3 +60,23 @@ check_service(){
 	fi
 }
 
+check_load(){
+	local limit=100
+	local usage
+	if ! usage=$(cat /proc/loadavg | awk -v cores="$(nproc)" '{printf "%.0f\n", ($3/cores)*100}'); then
+		echo "Load check failed"
+		return 1
+	fi
+
+	if [ -z "$usage" ]; then
+		echo "Load check failed: no data"
+	fi
+
+	if [ "$usage" -ge "$limit" ]; then 
+		echo "<WARNING>: 15-minute load is ${usage}% of CPU capacity." 
+		echo "	Load is equals your number of cores, so WORK started to QUEUE."
+	else
+		echo "<ok>: 15-minute load is ${usage}% of CPU capacity."
+	fi
+}
+
