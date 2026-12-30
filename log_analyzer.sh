@@ -171,6 +171,11 @@ generate_report(){
 		echo
 			check_memory
 		echo
+		echo "7. FAILED SERVICE"
+		echo "-----------------"
+		echo
+			 check_service
+		echo
 		echo "============================================"
 		echo "        END OF REPORT"
 		echo "============================================"
