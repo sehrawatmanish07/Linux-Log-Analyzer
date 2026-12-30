@@ -9,7 +9,7 @@ check_disk(){
 	fi
 
 	if [ -z "$output" ];then
-		echo "Disck check failed. NO file system found."
+		echo "Disk check failed. NO file system found."
 		return 1
 	fi
 
