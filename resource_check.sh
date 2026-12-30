@@ -69,12 +69,13 @@ check_load(){
 	fi
 
 	if [ -z "$usage" ]; then
-		echo "Load check failed: no data"
+		echo "Load check failed: no data."
+		return 1
 	fi
 
 	if [ "$usage" -ge "$limit" ]; then 
 		echo "<WARNING>: 15-minute load is ${usage}% of CPU capacity." 
-		echo "	Load is equals your number of cores, so WORK started to QUEUE."
+		echo "	Load has reached your limit."
 	else
 		echo "<ok>: 15-minute load is ${usage}% of CPU capacity."
 	fi

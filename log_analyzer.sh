@@ -177,6 +177,7 @@ generate_report(){
 			 check_service
 		echo
 		echo "8. SYSTEM LOAD"
+		echo "--------------"
 		echo
 			check_load
 		echo
