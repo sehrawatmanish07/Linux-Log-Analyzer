@@ -186,6 +186,11 @@ generate_report(){
 		echo
 			check_errors
 		echo
+		echo "10. SECURITY EVENTS"
+		echo "-------------------"
+		echo
+			check_security
+		echo
 		echo "============================================"
 		echo "        END OF REPORT"
 		echo "============================================"
