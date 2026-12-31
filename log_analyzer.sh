@@ -181,6 +181,11 @@ generate_report(){
 		echo
 			check_load
 		echo
+		echo "9. SYSTEM ERRORS"
+		echo "----------------"
+		echo
+			check_errors
+		echo
 		echo "============================================"
 		echo "        END OF REPORT"
 		echo "============================================"
