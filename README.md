@@ -122,8 +122,7 @@ These files can contain usernames and hostnames. Remove private details before s
 ## Limitations
 
 - Only `sudo` authentication failures are checked, not SSH or other failed logins.
-- The monthly check run only when a terminal is opened. If several periods are missed, only the latest one is reported.
-- A report with status `INCOMPLETE` still counts as that month's run.
+- The monthly check runs only when a terminal is opened. If several periods are missed, only the latest one is reported.
 
 ## Future Improvements
 
