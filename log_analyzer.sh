@@ -6,7 +6,7 @@ script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 
 for module in "$script_dir"/modules/*.sh; do
-	#Shellcheck source=/dev/null 
+	#shellcheck source=/dev/null 
 	source "$module" || exit 1
 done
 
