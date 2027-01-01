@@ -274,6 +274,7 @@ main(){
 
         if (( failed_checks > 0 )); then
 		echo "[WARNING] Report created, but $failed_checks check(s) failed."
+		exit 2
 	else	
 		echo "[SUCCESS] All checks ran. See Overall Status in the report."
 	fi

@@ -6,18 +6,21 @@ analyzer="$project_dir/log_analyzer.sh"
 
 check_monthly(){
 
-	current=$(date +%Y-%m)
 	day=$(date +%d)
-	last_month=$(cat "$last" 2> /dev/null)
+	end_date=$(date +%Y-%m-25)
+	if (( 10#$day < 25 )); then
+		end_date=$(date -d "$end_date -1 month" +%F)
+	fi
+	saved=$(cat "$last" 2> /dev/null)
 
-	if (( 10#$day >= 25 )) && [[ "$current" != "$last_month" ]]; then
-		echo
+	if  [[ "$saved" != "$end_date" ]]; then
+		echo 
 		echo "--------------------------------"
 		echo "Monthly login analyzsis is due."
 		echo "--------------------------------"
 
 		if bash "$analyzer"; then
-			date +%Y-%m > "$last"
+			echo "$end_date" > "$last"
 			echo "-----------------------"
 			echo "Month report is ready!"
 			echo "-----------------------"
