@@ -1,118 +1,146 @@
-# Linux Log Analyzer
+# 🖥️ Linux System Monitor
 
-A Bash-based Linux project that collects, analyzes, and generates reports from system login records.
+**One command, one report: see whether your Linux system needs attention.**
 
-## Overview
+A modular Bash tool that checks logins, resources, services, system errors and `sudo` failures, then gives an overall status of `OK`, `WARNING` or `INCOMPLETE`.
 
-Linux Log Analyzer is a command-line tool developed using Bash scripting and `jq`. It analyzes Linux login records in JSON format and generates a readable report containing useful login statistics.
+```bash
+git clone https://github.com/sehrawatmanish07/Linux-System-Monitor.git
+cd Linux-System-Monitor
+bash log_analyzer.sh
+```
 
-The project also includes a monthly execution check that can automatically run the analyzer when a terminal is opened on or after the 25th of each month.
+> Check the [requirements](#requirements) first. `sudo` access is needed.
 
-Each report covers the 25th of last month to the 25th of this month.
+## What It Checks
 
-## Features
+| Check | What you get | Warns when |
+|---|---|---|
+| 👤 Logins | Users, hostnames and record totals | Summary only |
+| 💾 Disk | Usage of each filesystem checked | 80% or more |
+| 🧠 Memory | Percentage in use | 80% or more |
+| ⚙️ Load | 15-minute load against CPU capacity | 100% or more |
+| 🔧 Services | Failed `systemd` services | Any failure |
+| 📋 System errors | Total and top 5 sources | Any error |
+| 🔐 Security | `sudo` authentication failures | Any failure |
 
-- Collects Linux login records using `wtmpdb`.
-- Processes JSON data using `jq`.
-- Counts total login records.
-- Identifies unique usernames and hostnames.
-- Finds the most frequently appearing username.
-- Displays hostname distribution.
-- Calculates missing hostname count and percentage.
-- Generates timestamped login analysis reports.
-- Supports monthly automated execution.
+## Reporting Period
+
+Each report covers the last completed period, from the 25th of one month up to the 25th of the next (the end date itself is not included). Login records, system errors and `sudo` failures use this period. Disk, memory, load and services show the state **at the time the report runs**.
+
+A monthly check can run the report automatically, on or after the 25th. See [Usage](#usage).
+
+## Report Status
+
+| Status | Meaning |
+|---|---|
+| `OK` | All system checks ran and none raised a warning |
+| `WARNING` | All system checks ran and at least one raised a warning |
+| `INCOMPLETE` | At least one system check failed to run |
 
 ## Technologies Used
 
-- **Bash Scripting** – Main scripting language.
-- **jq** – JSON processing.
-- **wtmpdb** – Login record collection.
-- **Linux (Kali Linux)** – Development and testing environment.
-- **Git & GitHub** – Version control and project hosting.
+- **Bash:** main scripting language.
+- **jq:** JSON processing.
+- **wtmpdb:** login record collection.
+- **systemd (`journalctl`, `systemctl`):** system logs and service status.
+- **awk, grep, sort, uniq:** text processing.
+- **df, free, /proc/loadavg:** disk, memory and load information.
+- **Git and GitHub:** version control and hosting.
+- **ShellCheck:** script linting.
+- **Kali Linux:** development and testing environment.
 
 ## Project Structure
 
 ```text
-Linux-Log-Analyzer/
+Linux-System-Monitor/
+├── modules/
+│   ├── disk.sh
+│   ├── errors.sh
+│   ├── load.sh
+│   ├── memory.sh
+│   ├── security.sh
+│   └── service.sh
 ├── .gitignore
 ├── log_analyzer.sh
-└── monthly_check.sh
+├── monthly_check.sh
+└── README.md
 ```
-
-Generated reports and runtime data are stored locally and excluded from GitHub.
 
 ## Requirements
 
-- Linux operating system
+- Linux with `systemd` (developed on Kali Linux)
 - Bash
-- jq
-- wtmpdb
-- Git (for cloning the repository)
+- `wtmpdb` and its database at `/var/log/wtmp.db`
+- `jq`
+- `sudo` access
+- Git, to clone the repository
 
 ## Installation
 
-Clone the repository:
-
 ```bash
-git clone https://github.com/sehrawatmanish07/Linux-Log-Analyzer.git
-```
-
-Navigate into the project directory:
-
-```bash
-cd Linux-Log-Analyzer
-```
-
-Give execution permission:
-
-```bash
+git clone https://github.com/sehrawatmanish07/Linux-System-Monitor.git
+cd Linux-System-Monitor
 chmod +x log_analyzer.sh monthly_check.sh
 ```
 
+The files in `modules/` are loaded by `log_analyzer.sh`, so they don't need execute permission.
+
 ## Usage
 
-Run the main analyzer:
+Run the report:
 
 ```bash
 ./log_analyzer.sh
 ```
 
-The analyzer collects login records, processes the data, and generates a report.
-
-To run the monthly check manually:
+Run the monthly check, which only creates a report if one is due:
 
 ```bash
 ./monthly_check.sh
 ```
-### Automatic monthly check
 
-To run the check automatically, add this line to the bottom of '~/.bashrc'. Change the path if you cloned the repository somewhere else.
+### Automatic Monthly Check
+
+To run the check when you open a terminal, add this line to the bottom of `~/.bashrc`. Change the path if you cloned the repository somewhere else.
 
 ```bash
-bash "$HOME/Linux-Log-Analyzer/monthly_check.sh"
+bash "$HOME/Linux-System-Monitor/monthly_check.sh"
 ```
 
-## Learning Outcomes
+`sudo` may ask for your password when the report runs.
 
-Through this project, I practiced:
+## Output
 
-- Bash scripting and functions.
-- Linux command-line operations.
-- JSON parsing using `jq`.
-- Error handling in shell scripts.
-- Working with Linux login records.
-- Automating tasks using Bash.
-- Version control using Git and GitHub.
+Files are saved in `$HOME/log_analyzer/reports/`:
+
+- `login_records_YYYY-MM-DD.txt`: the report, named by the date it was created.
+- `login_records.json`: the raw login records.
+
+These files can contain usernames and hostnames. Remove private details before sharing them.
+
+## Limitations
+
+- Only `sudo` authentication failures are checked, not SSH or other failed logins.
+- The monthly check needs a terminal to be opened between the 25th and the end of the month, otherwise that month's run is skipped.
+- A report with status `INCOMPLETE` still counts as that month's run.
 
 ## Future Improvements
 
-- Analyze failed login attempts.
-- Identify suspicious login patterns.
-- Add IP-based login analysis.
-- Improve report visualization.
+- Schedule the report with a `systemd` timer.
+- Check failed SSH logins.
+- Move the warning limits into a config file.
+
+## Learning Outcomes
+
+- Bash functions, modules and error handling.
+- Text processing with `awk`, `grep`, `sort` and `uniq`.
+- JSON processing with `jq`.
+- Reading the system journal with `journalctl`.
+- Version control with Git and GitHub.
 
 ---
 
 **Author:** [sehrawatmanish07](https://github.com/sehrawatmanish07)
 
-**Project:** Linux Log Analyzer
+⭐ *Linux System Monitor* is a hands-on project built to learn Bash scripting and Linux system administration.
