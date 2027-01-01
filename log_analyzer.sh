@@ -4,7 +4,11 @@ set -o pipefail
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-source "$script_dir/resource_check.sh" || exit 1
+
+for module in "$script_dir"/modules/*.sh; do
+	#Shellcheck source=/dev/null 
+	source "$module" || exit 1
+done
 
 check_enviroment(){
 		
