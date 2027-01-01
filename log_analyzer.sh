@@ -129,14 +129,36 @@ generate_report(){
 	
 	report_file="$Report_dir/login_records_${report_date}.txt"
 
+
+	local disk memory services load errors security overall_status 
+	failed_checks=0
+
+	disk=$(check_disk) || ((failed_checks++))
+	memory=$(check_memory) || ((failed_checks++))
+	services=$(check_service) || ((failed_checks++))
+	load=$(check_load) || ((failed_checks++))
+	errors=$(check_errors) || ((failed_checks++))
+	security=$(check_security) || ((failed_checks++))
+
+	if (( failed_checks > 0 )); then
+		overall_status="INCOMPLETE"
+	elif grep -q "<WARNING>" <<< "$disk $memory $service $load $errors $security"; then
+		overall_status="WARNING"
+	else 
+		overall_status="OK"
+	fi
+
+
 	{
 		echo "============================================"
 		echo "            Linux Login Analysis "
 		echo "============================================"
 
-		echo "Report Period: $start_date to $end_date"
-		echo "Report Date  : $report_date"
-		echo "Report time  : $report_time"
+		echo "Report Period  : $start_date to $end_date"
+		echo "Report Date    : $report_date"
+		echo "Report time    : $report_time"
+		echo "Overall Status : $overall_status"
+		echo "Failed Checks  : $failed_checks"
 		echo "============================================"
 
 		echo 
@@ -178,32 +200,32 @@ generate_report(){
 		echo "5. DISK USAGE"
 		echo "-------------"
 		echo
-			check_disk
+		echo "$disk"
 		echo
 		echo "6. MEMORY USAGE"
 		echo "---------------"
 		echo
-			check_memory
+		echo "$memory"
 		echo
 		echo "7. FAILED SERVICE"
 		echo "-----------------"
 		echo
-			 check_service
+		echo "$services"
 		echo
 		echo "8. SYSTEM LOAD"
 		echo "--------------"
 		echo
-			check_load
+		echo "$load"
 		echo
 		echo "9. SYSTEM ERRORS"
 		echo "----------------"
 		echo
-			check_errors
+		echo "$errors"
 		echo
 		echo "10. SECURITY EVENTS"
 		echo "-------------------"
 		echo
-			check_security
+		echo "$security"
 		echo
 		echo "============================================"
 		echo "        END OF REPORT"
@@ -247,8 +269,14 @@ main(){
 		exit 1
 	fi
 
-	echo 
-	echo "[SUCCESS] All tasks completed successfully. "
+	echo
+
+
+        if (( failed_checks > 0 )); then
+		echo "[WARNING] Report created, but $failed_checks check(s) failed."
+	else	
+		echo "[SUCCESS] All tasks completed successfully. "
+	fi
 	echo "[INFO] Login analysis report is ready."
 
 	exit 0
