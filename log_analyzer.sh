@@ -37,7 +37,15 @@ getting_records(){
 	Report_dir="$HOME/log_analyzer/reports"
 	log_file="$Report_dir/login_records.json"
 	mkdir -p "$Report_dir"
+
+	local day
+	day=$(date +%d)
 	end_date=$(date +%Y-%m-25)
+
+	if (( 10#$day < 25 )); then
+		end_date=$(day -d "$end_date -1 month" +%F)
+	fi
+
 	start_date=$(date -d "$end_date -1 month" +%F)
 
 	if ! sudo wtmpdb last -j -s "$start_date" -t "$end_date" > "$log_file"; then
