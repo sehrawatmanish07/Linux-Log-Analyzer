@@ -28,7 +28,7 @@ bash log_analyzer.sh
 
 Each report covers the last completed period, from the 25th of one month up to the 25th of the next (the end date itself is not included). Login records, system errors and `sudo` failures use this period. Disk, memory, load and services show the state **at the time the report runs**.
 
-A monthly check can run the report automatically, on or after the 25th. See [Usage](#usage).
+A monthly check can run the report automatically when the latest completed period has not been reported yet. A report with failed checks is retried on the next run. See [Usage](#usage).
 
 ## Report Status
 
@@ -122,7 +122,7 @@ These files can contain usernames and hostnames. Remove private details before s
 ## Limitations
 
 - Only `sudo` authentication failures are checked, not SSH or other failed logins.
-- The monthly check needs a terminal to be opened between the 25th and the end of the month, otherwise that month's run is skipped.
+- The monthly check run only when a terminal is opened. If several periods are missed, only the latest one is reported.
 - A report with status `INCOMPLETE` still counts as that month's run.
 
 ## Future Improvements
