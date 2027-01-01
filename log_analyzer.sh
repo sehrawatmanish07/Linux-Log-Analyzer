@@ -43,10 +43,12 @@ getting_records(){
 	end_date=$(date +%Y-%m-25)
 
 	if (( 10#$day < 25 )); then
-		end_date=$(day -d "$end_date -1 month" +%F)
+		end_date=$(date -d "$end_date -1 month" +%F)
 	fi
 
 	start_date=$(date -d "$end_date -1 month" +%F)
+
+	#shellcheck disable=SC2024
 
 	if ! sudo wtmpdb last -j -s "$start_date" -t "$end_date" > "$log_file"; then
 		echo "Log collection failed."
