@@ -142,7 +142,7 @@ generate_report(){
 
 	if (( failed_checks > 0 )); then
 		overall_status="INCOMPLETE"
-	elif grep -q "<WARNING>" <<< "$disk $memory $service $load $errors $security"; then
+	elif grep -q "<WARNING>" <<< "$disk $memory $services $load $errors $security"; then
 		overall_status="WARNING"
 	else 
 		overall_status="OK"
@@ -275,7 +275,7 @@ main(){
         if (( failed_checks > 0 )); then
 		echo "[WARNING] Report created, but $failed_checks check(s) failed."
 	else	
-		echo "[SUCCESS] All tasks completed successfully. "
+		echo "[SUCCESS] All checks ran. See Overall Status in the report."
 	fi
 	echo "[INFO] Login analysis report is ready."
 
